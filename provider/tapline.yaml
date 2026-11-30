@@ -1,0 +1,36 @@
+identity:
+  author: tapline
+  name: tapline
+  label:
+    en_US: Tapline
+    zh_Hans: Tapline
+  description:
+    en_US: "Public web data tools from the Tapline API: web search, YouTube transcripts, Google Maps places, and read-only requests for social, jobs, travel and real-estate data."
+    zh_Hans: "来自 Tapline API 的公开网页数据工具：网页搜索、YouTube 字幕、Google 地图地点，以及社交、招聘、旅行和房产数据的只读请求。"
+  icon: icon.svg
+  tags:
+    - search
+    - social
+    - videos
+credentials_for_provider:
+  tapline_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Tapline API key
+      zh_Hans: Tapline API 密钥
+    placeholder:
+      en_US: Paste your Tapline API key
+      zh_Hans: 粘贴 Tapline API 密钥
+    help:
+      en_US: Get an API key at https://tapline.sh. Requests send it as the X-API-Key header.
+      zh_Hans: 在 https://tapline.sh 获取 API 密钥。请求会把它放在 X-API-Key 请求头中。
+    url: https://tapline.sh
+tools:
+  - tools/web_search.yaml
+  - tools/youtube_transcript.yaml
+  - tools/google_maps_search.yaml
+  - tools/tapline_request.yaml
+extra:
+  python:
+    source: provider/tapline.py

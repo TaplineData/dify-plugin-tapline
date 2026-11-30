@@ -1,0 +1,37 @@
+identity:
+  name: tapline_request
+  author: tapline
+  label:
+    en_US: Tapline Request
+    zh_Hans: Tapline 请求
+description:
+  human:
+    en_US: Call a read-only Tapline API endpoint by path for YouTube, TikTok, Instagram, X, LinkedIn, Facebook, Pinterest, Airbnb, Zillow, Indeed, Expedia, Google Maps or Brave Search data. Paths and parameters are listed at https://tapline.sh/docs.
+    zh_Hans: 按路径调用只读的 Tapline API 端点，获取 YouTube、TikTok、Instagram、X、LinkedIn、Facebook、Pinterest、Airbnb、Zillow、Indeed、Expedia、Google 地图或 Brave 搜索的数据。路径和参数见 https://tapline.sh/docs。
+  llm: Call a read-only GET endpoint of the Tapline API and get its JSON answer. Use it for public data the other Tapline tools do not cover, for example a TikTok profile, Instagram posts, X tweets, LinkedIn companies, Zillow properties or Indeed jobs. The path must start with /v1/ followed by one of youtube, tiktok, instagram, twitter, linkedin, facebook, pinterest, airbnb, zillow, indeed, expedia, google-maps or brave-search. Paths and parameters are listed at https://tapline.sh/docs.
+parameters:
+  - name: path
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Path
+      zh_Hans: 路径
+    human_description:
+      en_US: Endpoint path from https://tapline.sh/docs, for example /v1/tiktok/profile.
+      zh_Hans: 来自 https://tapline.sh/docs 的端点路径，例如 /v1/tiktok/profile。
+    llm_description: Endpoint path with path parameters filled in and no query string, for example /v1/youtube/videos/dQw4w9WgXcQ. It must start with /v1/ and a supported service name.
+  - name: query_parameters
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Query parameters
+      zh_Hans: 查询参数
+    human_description:
+      en_US: 'Query parameters as a JSON object, for example {"handle": "nasa"}.'
+      zh_Hans: '以 JSON 对象表示的查询参数，例如 {"handle": "nasa"}。'
+    llm_description: 'Optional query parameters as a JSON object of strings, numbers, booleans or lists of them, for example {"handle": "nasa"}.'
+extra:
+  python:
+    source: tools/tapline_request.py

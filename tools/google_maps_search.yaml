@@ -1,0 +1,40 @@
+identity:
+  name: google_maps_search
+  author: tapline
+  label:
+    en_US: Google Maps Search
+    zh_Hans: Google 地图搜索
+description:
+  human:
+    en_US: Search Google Maps places by text and get each place's name, address, phone, website, rating, review count and Maps URL.
+    zh_Hans: 按文本搜索 Google 地图地点，返回名称、地址、电话、网站、评分、评论数和地图链接。
+  llm: Search Google Maps for places, as typed in the Maps search box (for example "coffee in Austin TX"). Returns each place's name, address, phone, website, rating, review count and Google Maps URL.
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Query
+      zh_Hans: 查询
+    human_description:
+      en_US: What to search for, for example "coffee in Austin TX".
+      zh_Hans: 要搜索的内容，例如 "coffee in Austin TX"。
+    llm_description: What to search for, as typed in the Google Maps search box, at most 300 characters. Include the place or area in the text.
+  - name: limit
+    type: number
+    required: false
+    form: llm
+    default: 20
+    min: 1
+    max: 100
+    label:
+      en_US: Limit
+      zh_Hans: 数量
+    human_description:
+      en_US: Number of places to return, 1 to 100.
+      zh_Hans: 返回的地点数量，1 到 100。
+    llm_description: Number of places to return, 1 to 100. Default 20.
+extra:
+  python:
+    source: tools/google_maps_search.py

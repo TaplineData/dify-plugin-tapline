@@ -1,0 +1,37 @@
+identity:
+  name: youtube_transcript
+  author: tapline
+  label:
+    en_US: YouTube Transcript
+    zh_Hans: YouTube 字幕
+description:
+  human:
+    en_US: Get the transcript of a YouTube video as plain text, with its language and whether YouTube generated it.
+    zh_Hans: 以纯文本获取 YouTube 视频的字幕，并返回其语言以及是否由 YouTube 自动生成。
+  llm: Get the transcript of a YouTube video as plain text. Accepts a video ID or a watch, youtu.be, shorts, embed or live URL. Prefers human-made captions in the requested language and falls back to the video's spoken language.
+parameters:
+  - name: video
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Video ID or URL
+      zh_Hans: 视频 ID 或 URL
+    human_description:
+      en_US: An eleven-character YouTube video ID or a YouTube video URL.
+      zh_Hans: 11 位 YouTube 视频 ID 或 YouTube 视频 URL。
+    llm_description: The YouTube video ID (eleven characters) or a YouTube video URL.
+  - name: language
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Language
+      zh_Hans: 语言
+    human_description:
+      en_US: Preferred caption language, for example en or pt-BR. Leave empty for the video's spoken language.
+      zh_Hans: 首选字幕语言，例如 en 或 pt-BR。留空则使用视频的口语语言。
+    llm_description: Optional preferred caption language tag, for example en or pt-BR. Omit to get the video's spoken language.
+extra:
+  python:
+    source: tools/youtube_transcript.py

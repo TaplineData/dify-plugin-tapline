@@ -1,0 +1,94 @@
+identity:
+  name: web_search
+  author: tapline
+  label:
+    en_US: Web Search
+    zh_Hans: 网页搜索
+description:
+  human:
+    en_US: Search the web through Tapline and get Brave Search's ranked results with titles, URLs, descriptions and dates.
+    zh_Hans: 通过 Tapline 搜索网页，返回 Brave 搜索的排序结果，包括标题、URL、描述和日期。
+  llm: Search the web for current information. Returns up to 20 ranked Brave Search results, each with a title, URL, description and, when known, a publication date. Operators such as site:, quotes and -term work in the query.
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Query
+      zh_Hans: 查询
+    human_description:
+      en_US: The search query. Operators such as site:, quotes and -term work.
+      zh_Hans: 搜索查询。支持 site:、引号和 -term 等运算符。
+    llm_description: The search query, at most 400 characters. Operators such as site:, quotes and -term work.
+  - name: country
+    type: string
+    required: false
+    form: form
+    default: us
+    label:
+      en_US: Country
+      zh_Hans: 国家
+    human_description:
+      en_US: Two-letter country code to search from, for example us, gb or de.
+      zh_Hans: 搜索所在国家的两位代码，例如 us、gb 或 de。
+  - name: freshness
+    type: select
+    required: false
+    form: llm
+    default: any
+    label:
+      en_US: Freshness
+      zh_Hans: 时效
+    human_description:
+      en_US: Only pages from the past day, week, month or year.
+      zh_Hans: 仅返回过去一天、一周、一个月或一年内的页面。
+    llm_description: Limit results to recent pages. Use any unless the question needs recent content.
+    options:
+      - value: any
+        label:
+          en_US: Any time
+          zh_Hans: 不限
+      - value: past_day
+        label:
+          en_US: Past day
+          zh_Hans: 过去一天
+      - value: past_week
+        label:
+          en_US: Past week
+          zh_Hans: 过去一周
+      - value: past_month
+        label:
+          en_US: Past month
+          zh_Hans: 过去一个月
+      - value: past_year
+        label:
+          en_US: Past year
+          zh_Hans: 过去一年
+  - name: safe_search
+    type: select
+    required: false
+    form: form
+    default: moderate
+    label:
+      en_US: Safe search
+      zh_Hans: 安全搜索
+    human_description:
+      en_US: Adult-content filter.
+      zh_Hans: 成人内容过滤。
+    options:
+      - value: strict
+        label:
+          en_US: Strict
+          zh_Hans: 严格
+      - value: moderate
+        label:
+          en_US: Moderate
+          zh_Hans: 中等
+      - value: "off"
+        label:
+          en_US: "Off"
+          zh_Hans: 关闭
+extra:
+  python:
+    source: tools/web_search.py
