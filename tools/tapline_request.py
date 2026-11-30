@@ -22,6 +22,9 @@ SUPPORTED_SERVICES = (
     "expedia",
     "google-maps",
     "brave-search",
+    "bing",
+    "duckduckgo",
+    "imovelweb",
 )
 PATH_RE = re.compile(rf"^/v1/(?:{'|'.join(map(re.escape, SUPPORTED_SERVICES))})(?:/[A-Za-z0-9_\-.~:@,]+)*$")
 MAX_TEXT_CHARS = 20000

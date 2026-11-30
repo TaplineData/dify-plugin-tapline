@@ -9,7 +9,7 @@ A Dify tool plugin for public web data from the [Tapline](https://tapline.sh) AP
 | **Web Search** | Up to 20 ranked Brave Search results: title, URL, description, date. |
 | **YouTube Transcript** | The transcript of a video as plain text, its language, and whether YouTube generated it. |
 | **Google Maps Search** | Places for a text query: name, address, phone, website, rating, review count, Maps URL. |
-| **Tapline Request** | The JSON answer of any read-only Tapline endpoint for YouTube, TikTok, Instagram, X, LinkedIn, Facebook, Pinterest, Airbnb, Zillow, Indeed, Expedia, Google Maps or Brave Search. |
+| **Tapline Request** | The JSON answer of any read-only Tapline endpoint for YouTube, TikTok, Instagram, X, LinkedIn, Facebook, Pinterest, Airbnb, Zillow, imovelweb, Indeed, Expedia, Google Maps, Brave Search, Bing or DuckDuckGo. |
 
 Each tool gives a `json` output for workflows and a `text` output for the model.
 
@@ -46,7 +46,7 @@ Each tool gives a `json` output for workflows and a `text` output for the model.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `path` | string | yes | Endpoint path from <https://tapline.sh/docs>, for example `/v1/tiktok/profile`. It must start with `/v1/` and one of `youtube`, `tiktok`, `instagram`, `twitter`, `linkedin`, `facebook`, `pinterest`, `airbnb`, `zillow`, `indeed`, `expedia`, `google-maps`, `brave-search`. |
+| `path` | string | yes | Endpoint path from <https://tapline.sh/docs>, for example `/v1/tiktok/profile`. It must start with `/v1/` and one of `youtube`, `tiktok`, `instagram`, `twitter`, `linkedin`, `facebook`, `pinterest`, `airbnb`, `zillow`, `indeed`, `expedia`, `google-maps`, `brave-search`, `bing`, `duckduckgo`, `imovelweb`. |
 | `query_parameters` | string | no | A JSON object, for example `{"handle": "nasa"}`. |
 
 The tool sends only `GET` requests to `api.tapline.sh`. It refuses any other path shape, a query string in the path, and `.` or `..` segments. `json` is the endpoint's answer; `text` is the same answer, cut at 20,000 characters.
@@ -64,7 +64,7 @@ A Tapline API key is required. The plugin sends it in the `X-API-Key` header. Ea
 
 ## Connection requirements
 
-The plugin makes outbound HTTPS requests to `api.tapline.sh` on port 443 only. Self-hosted Dify behind an egress firewall must allow this host. The plugin does not fetch user-supplied URLs.
+The plugin makes outbound HTTPS requests to `api.tapline.sh` on port 443 only. Self-hosted Dify behind an egress firewall must allow this host. The plugin itself does not fetch user-supplied URLs. Some Tapline endpoints take a URL parameter (for example a LinkedIn profile URL, or `image_url` for Bing visual search); `tapline_request` passes it to Tapline, which fetches it on its servers.
 
 ## Privacy
 

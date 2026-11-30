@@ -6,9 +6,9 @@ identity:
     zh_Hans: Tapline 请求
 description:
   human:
-    en_US: Call a read-only Tapline API endpoint by path for YouTube, TikTok, Instagram, X, LinkedIn, Facebook, Pinterest, Airbnb, Zillow, Indeed, Expedia, Google Maps or Brave Search data. Paths and parameters are listed at https://tapline.sh/docs.
-    zh_Hans: 按路径调用只读的 Tapline API 端点，获取 YouTube、TikTok、Instagram、X、LinkedIn、Facebook、Pinterest、Airbnb、Zillow、Indeed、Expedia、Google 地图或 Brave 搜索的数据。路径和参数见 https://tapline.sh/docs。
-  llm: Call a read-only GET endpoint of the Tapline API and get its JSON answer. Use it for public data the other Tapline tools do not cover, for example a TikTok profile, Instagram posts, X tweets, LinkedIn companies, Zillow properties or Indeed jobs. The path must start with /v1/ followed by one of youtube, tiktok, instagram, twitter, linkedin, facebook, pinterest, airbnb, zillow, indeed, expedia, google-maps or brave-search. Paths and parameters are listed at https://tapline.sh/docs.
+    en_US: Call a read-only Tapline API endpoint by path for YouTube, TikTok, Instagram, X, LinkedIn, Facebook, Pinterest, Airbnb, Zillow, Indeed, Expedia, imovelweb, Google Maps, Brave Search, Bing or DuckDuckGo data. Paths and parameters are listed at https://tapline.sh/docs.
+    zh_Hans: 按路径调用只读的 Tapline API 端点，获取 YouTube、TikTok、Instagram、X、LinkedIn、Facebook、Pinterest、Airbnb、Zillow、Indeed、Expedia、imovelweb、Google 地图、Brave 搜索、Bing 或 DuckDuckGo 的数据。路径和参数见 https://tapline.sh/docs。
+  llm: Call a read-only GET endpoint of the Tapline API and get its JSON answer. Use it for public data the other Tapline tools do not cover, for example a TikTok profile, Instagram posts, X tweets, LinkedIn companies, Zillow or imovelweb properties, Indeed jobs, or Bing and DuckDuckGo search results. The path must start with /v1/ followed by one of youtube, tiktok, instagram, twitter, linkedin, facebook, pinterest, airbnb, zillow, indeed, expedia, google-maps, brave-search, bing, duckduckgo or imovelweb. Paths and parameters are listed at https://tapline.sh/docs.
 parameters:
   - name: path
     type: string

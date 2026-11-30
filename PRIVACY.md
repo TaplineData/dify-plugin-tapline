@@ -9,7 +9,7 @@ Each tool sends its inputs to the Tapline API, and nothing else:
 - **Web Search**: the search query and the country, freshness and safe-search settings.
 - **YouTube Transcript**: the video ID and the preferred language.
 - **Google Maps Search**: the search query and the result limit.
-- **Tapline Request**: the endpoint path and the query parameters.
+- **Tapline Request**: the endpoint path and the query parameters. Some endpoints take a URL parameter (for example a LinkedIn profile URL); Tapline fetches that URL on its servers.
 
 Every request carries the Tapline API key from the plugin credentials in the `X-API-Key` header. When you save the credentials, the plugin sends the key to Tapline's account endpoint to check it.
 

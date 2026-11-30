@@ -21,6 +21,9 @@ from tools.tapline_request import (
         "/v1/brave-search/search",
         "/v1/zillow/properties/12345/history",
         "/v1/twitter/user-tweets",
+        "/v1/bing/search",
+        "/v1/duckduckgo/search",
+        "/v1/imovelweb/listings",
     ],
 )
 def test_validate_path_accepts_supported_services(path):
@@ -33,6 +36,9 @@ def test_validate_path_accepts_supported_services(path):
         "",
         "/v1/account/credits",
         "/v1/pumpfun/coins",
+        "/v1/gmgn/trending-tokens",
+        "/v1/gecko-terminal/pools/search",
+        "/v1/birdeye/tokens",
         "/v2/tiktok/profile",
         "v1/tiktok/profile",
         "https://api.tapline.sh/v1/tiktok/profile",
