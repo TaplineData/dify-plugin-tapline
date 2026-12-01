@@ -1,9 +1,11 @@
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
 import requests
+import yaml
 
-from tapline_api import TaplineApiError, fetch_tapline_json
+from tapline_api import USER_AGENT, TaplineApiError, fetch_tapline_json
 from tools.web_search import (
     WebSearchTool,
     format_results_digest,
@@ -35,7 +37,7 @@ def test_fetch_sends_key_header_and_params():
     get.assert_called_once_with(
         "https://api.tapline.sh/v1/brave-search/search",
         params={"query": "dify"},
-        headers={"X-API-Key": "test-key"},
+        headers={"X-API-Key": "test-key", "User-Agent": "tapline-dify-plugin/0.1.0"},
         timeout=30,
     )
 
@@ -132,3 +134,9 @@ def test_fetch_error_message_includes_validation_details():
     assert str(raised.value) == (
         "Tapline API error (422): Request validation failed. This route takes only these query parameters: handle"
     )
+
+
+def test_user_agent_matches_manifest_version():
+    manifest = yaml.safe_load(Path(__file__).parents[1].joinpath("manifest.yaml").read_text())
+
+    assert USER_AGENT == f"tapline-dify-plugin/{manifest['version']}"

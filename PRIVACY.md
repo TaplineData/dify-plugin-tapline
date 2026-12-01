@@ -11,7 +11,7 @@ Each tool sends its inputs to the Tapline API, and nothing else:
 - **Google Maps Search**: the search query and the result limit.
 - **Tapline Request**: the endpoint path and the query parameters. Some endpoints take a URL parameter (for example a LinkedIn profile URL); Tapline fetches that URL on its servers.
 
-Every request carries the Tapline API key from the plugin credentials in the `X-API-Key` header. When you save the credentials, the plugin sends the key to Tapline's account endpoint to check it.
+Every request carries the Tapline API key from the plugin credentials in the `X-API-Key` header. It also carries a `User-Agent: tapline-dify-plugin/<version>` header that names this plugin; it holds no personal data. When you save the credentials, the plugin sends the key to Tapline's account endpoint to check it.
 
 ## Data received
 

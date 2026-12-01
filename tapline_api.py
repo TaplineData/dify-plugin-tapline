@@ -3,6 +3,7 @@ from typing import Any
 import requests
 
 API_BASE_URL = "https://api.tapline.sh"
+USER_AGENT = "tapline-dify-plugin/0.1.0"
 
 
 class TaplineApiError(RuntimeError):
@@ -15,7 +16,7 @@ def fetch_tapline_json(path: str, params: dict[str, Any], api_key: str, timeout:
         response = requests.get(
             f"{API_BASE_URL}{path}",
             params=params,
-            headers={"X-API-Key": api_key},
+            headers={"X-API-Key": api_key, "User-Agent": USER_AGENT},
             timeout=timeout,
         )
     except requests.RequestException as e:
